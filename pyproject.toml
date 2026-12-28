@@ -41,10 +41,10 @@ Changelog = "https://github.com/aznikline/blood-doctor/releases"
 blood-doctor = "blood_doctor.cli:main"
 
 [tool.setuptools]
-packages = ["blood_doctor"]
+packages = ["blood_doctor", "blood_doctor.data"]
 
 [tool.setuptools.package-data]
-blood_doctor = ["data/*.json"]
+"blood_doctor.data" = ["*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
