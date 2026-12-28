@@ -48,8 +48,13 @@ output:
 
 ## Install
 
-The package is not on PyPI yet. Install it from GitHub with
-[pipx](https://pipx.pypa.io) (recommended) or `pip`:
+Install it from PyPI with [pipx](https://pipx.pypa.io) (recommended) or `pip`:
+
+```sh
+pipx install blood-doctor
+```
+
+To use the version on `main` instead:
 
 ```sh
 pipx install git+https://github.com/aznikline/blood-doctor
