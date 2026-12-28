@@ -1,0 +1,26 @@
+namespace ledger
+
+pub fn load(id: u64) -> str fails { std.NotFound } {
+    fail std.NotFound {}
+}
+
+pub fn describe(id: u64) -> str {
+    let row = load(id) ?? ""
+    let width: u64 = row.len()
+    row
+}
+
+pub fn banner(name: str) -> u64 {
+    let title = "ledger"
+    title.len()
+}
+
+pub fn announce(message: str) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out(message)?
+}
+
+pub fn main() -> u8 {
+    let text = describe(1)
+    announce(text)
+    0
+}

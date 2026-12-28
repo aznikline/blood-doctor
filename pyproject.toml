@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blood-doctor"
+version = "0.1.0"
+description = "A diagnostic loop companion for coding agents working with the Blood programming language."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "aznikline" }]
+keywords = ["blood", "blood-lang", "diagnostics", "coding-agent", "agent-loop", "cli", "developer-tools"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Compilers",
+    "Topic :: Software Development :: Quality Assurance",
+]
+# Nothing to install: blood-doctor uses only the Python standard library, and runs `blood` as a
+# separate program. Keep it that way; see CONTRIBUTING.md.
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/aznikline/blood-doctor"
+Repository = "https://github.com/aznikline/blood-doctor"
+Issues = "https://github.com/aznikline/blood-doctor/issues"
+Changelog = "https://github.com/aznikline/blood-doctor/releases"
+
+[project.scripts]
+blood-doctor = "blood_doctor.cli:main"
+
+[tool.setuptools]
+packages = ["blood_doctor"]
+
+[tool.setuptools.package-data]
+blood_doctor = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

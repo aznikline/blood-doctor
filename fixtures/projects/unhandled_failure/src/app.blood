@@ -1,0 +1,11 @@
+namespace unhandledfail.app
+
+pub fn greeting(key: str) -> str {
+    let value = unhandledfail.store.load(key)
+    "hello $value"
+}
+
+pub fn main() -> u8 {
+    let text = greeting("name")
+    0
+}

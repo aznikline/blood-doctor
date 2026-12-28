@@ -1,0 +1,24 @@
+namespace linearconsumed.queue
+
+pub linear struct Session {
+    pub id: u64,
+}
+
+pub fn open_session(id: u64) -> Session {
+    Session { id }
+}
+
+pub fn close(move s: Session) {
+    let Session { id } = s
+    let _ = id
+}
+
+pub fn peek() -> u64 {
+    let s = open_session(7)
+    s.id
+}
+
+pub fn main() -> u8 {
+    let n = peek()
+    n.to_u8()
+}

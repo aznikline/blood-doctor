@@ -1,0 +1,23 @@
+namespace kinds
+
+pub fn duplicate() -> u64 {
+    1
+}
+
+pub fn duplicate() -> u64 {
+    2
+}
+
+pub fn calls_missing() -> u64 {
+    kinds.nothere()
+}
+
+pub fn uses_dup() -> u64 {
+    duplicate()
+}
+
+pub fn main() -> u8 {
+    let b = calls_missing()
+    let c = uses_dup()
+    (b + c).to_u8()
+}

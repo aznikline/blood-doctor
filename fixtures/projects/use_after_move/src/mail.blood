@@ -1,0 +1,12 @@
+namespace useaftermove.mail
+
+pub fn send(move body: str) -> u64 {
+    let n = body.len()
+    n
+}
+
+pub fn dispatch() -> u64 {
+    let body = "hello"
+    let sent = send(body)
+    body.len() + sent
+}

@@ -1,0 +1,14 @@
+namespace servicewiring.report
+
+pub fn emit(line: str) {
+    std.sys.Stdio.write_out(line)?
+}
+
+pub fn banner() -> str {
+    "report"
+}
+
+pub fn main() -> u8 {
+    let b = banner()
+    0
+}

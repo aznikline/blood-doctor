@@ -1,0 +1,5 @@
+Package {
+    name: "parseerrors"
+    version: "0.1.0"
+    entry: "parseerrors.main"
+}

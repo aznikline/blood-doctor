@@ -1,0 +1,302 @@
+{
+  "_note": "Hand-written from the grammar of Blood's compact fault renderer (compiler/diag/render/fault.blood and compiler/drive_core/why_summary.blood in anomalyco/blood), NOT captured from a blood binary. Blood 0.0.25 prints `rejected` faults for almost everything and an `unsupported` fault for a few constructs; fixtures/ holds real captures of both. The other fault kinds, which no small program was found to trigger, are covered here instead.",
+  "cases": [
+    {
+      "name": "needs_callee_located",
+      "text": "[check] needs callee app.callee (app.caller) at src/caller.blood:3:9 (expr 1): needs app.callee\n --> src/caller.blood:3:9\n  |\n3 |     callee()\n  cause: app.callee was rejected before this edit — every caller only waits on it (blood check app.callee)",
+      "expect": {
+        "stage": "check",
+        "code": "needs_callee",
+        "message": "app.callee",
+        "file": "src/caller.blood",
+        "line": 3,
+        "col": 9,
+        "item": "app.caller",
+        "hint": null
+      }
+    },
+    {
+      "name": "needs_callee_unlocated_with_cause",
+      "text": "[check] needs callee app.callee (app.caller)\n  cause: app.callee was rejected before this edit — every caller only waits on it (blood check app.callee)",
+      "expect": {
+        "stage": "check",
+        "code": "needs_callee",
+        "message": "app.callee",
+        "file": null,
+        "line": null,
+        "col": null,
+        "item": "app.caller",
+        "hint": null
+      }
+    },
+    {
+      "name": "headline_that_spans_several_lines",
+      "text": "[check] rejected typed_hole: $x : u64\n  move y : str (pkg.f) at src/a.blood:3:1 (expr 2)\n --> src/a.blood:3:1\n  |\n3 |     ?",
+      "expect": {
+        "stage": "check",
+        "code": "typed_hole",
+        "message": "$x : u64\n  move y : str",
+        "file": "src/a.blood",
+        "line": 3,
+        "col": 1,
+        "item": "pkg.f",
+        "hint": null
+      }
+    },
+    {
+      "name": "rejected_unlocated",
+      "text": "[check] rejected unbound_name: `foo` is not declared in this scope (app.bar)",
+      "expect": {
+        "stage": "check",
+        "code": "unbound_name",
+        "message": "`foo` is not declared in this scope",
+        "file": null,
+        "line": null,
+        "col": null,
+        "item": "app.bar",
+        "hint": null
+      }
+    },
+    {
+      "name": "rejected_byte_range_site",
+      "text": "[check] rejected type_mismatch at 35..38: expected `u64`, found `str` (app.bar)",
+      "expect": {
+        "stage": "check",
+        "code": "type_mismatch",
+        "message": "expected `u64`, found `str`",
+        "file": null,
+        "line": null,
+        "col": null,
+        "item": "app.bar",
+        "hint": null
+      }
+    },
+    {
+      "name": "rejected_expression_site",
+      "text": "[check] rejected unbound_name at expression 4: `foo` is not declared in this scope (app.bar)",
+      "expect": {
+        "stage": "check",
+        "code": "unbound_name",
+        "message": "`foo` is not declared in this scope",
+        "file": null,
+        "line": null,
+        "col": null,
+        "item": "app.bar",
+        "hint": null
+      }
+    },
+    {
+      "name": "unsupported",
+      "text": "[check] unsupported region: slices cannot leave this block yet (app.bar) at src/a.blood:5:9\n --> src/a.blood:5:9\n  |\n5 |     x",
+      "expect": {
+        "stage": "check",
+        "code": "unsupported",
+        "message": "region: slices cannot leave this block yet",
+        "file": "src/a.blood",
+        "line": 5,
+        "col": 9,
+        "item": "app.bar",
+        "hint": null
+      }
+    },
+    {
+      "name": "unsupported_with_rule",
+      "text": "[check] unsupported construct (rule 7): invalid BIR (app.bar)",
+      "expect": {
+        "stage": "check",
+        "code": "unsupported",
+        "message": "construct (rule 7): invalid BIR",
+        "file": null,
+        "line": null,
+        "col": null,
+        "item": "app.bar",
+        "hint": null
+      }
+    },
+    {
+      "name": "unknown_intrinsic",
+      "text": "[check] unknown intrinsic bogus_op (app.c)",
+      "expect": {
+        "stage": "check",
+        "code": "unknown_intrinsic",
+        "message": "bogus_op",
+        "file": null,
+        "line": null,
+        "col": null,
+        "item": "app.c",
+        "hint": null
+      }
+    },
+    {
+      "name": "missing_def",
+      "text": "[sig] missing definition app.d (app.x)",
+      "expect": {
+        "stage": "sig",
+        "code": "missing_def",
+        "message": "app.d",
+        "file": null,
+        "line": null,
+        "col": null,
+        "item": "app.x",
+        "hint": null
+      }
+    },
+    {
+      "name": "missing_def_with_suggestion",
+      "text": "[sig] missing definition app.d; did you mean app.e? (app.x)",
+      "expect": {
+        "stage": "sig",
+        "code": "missing_def",
+        "message": "app.d; did you mean app.e?",
+        "file": null,
+        "line": null,
+        "col": null,
+        "item": "app.x",
+        "hint": null
+      }
+    },
+    {
+      "name": "malformed",
+      "text": "[solve] malformed at byte 512 (app.g)",
+      "expect": {
+        "stage": "solve",
+        "code": "malformed",
+        "message": "at byte 512",
+        "file": null,
+        "line": null,
+        "col": null,
+        "item": "app.g",
+        "hint": null
+      }
+    },
+    {
+      "name": "cycle",
+      "text": "[sig] dependency cycle (app.h)",
+      "expect": {
+        "stage": "sig",
+        "code": "cycle",
+        "message": "dependency cycle",
+        "file": null,
+        "line": null,
+        "col": null,
+        "item": "app.h",
+        "hint": null
+      }
+    },
+    {
+      "name": "rejected_without_detail",
+      "text": "[check] rejected type_mismatch (app.bar) at src/a.blood:1:1\n --> src/a.blood:1:1\n  |\n1 |     x",
+      "expect": {
+        "stage": "check",
+        "code": "type_mismatch",
+        "message": "",
+        "file": "src/a.blood",
+        "line": 1,
+        "col": 1,
+        "item": "app.bar",
+        "hint": null
+      }
+    },
+    {
+      "name": "source_line_that_looks_like_a_location",
+      "text": "[check] rejected type_mismatch: expected `u64`, found `str` (app.a) at src/a.blood:3:9 (expr 1)\n --> src/a.blood:3:9\n  |\n3 |     \"--> src/other.blood:9:9\"\n4 |     x",
+      "expect": {
+        "stage": "check",
+        "code": "type_mismatch",
+        "message": "expected `u64`, found `str`",
+        "file": "src/a.blood",
+        "line": 3,
+        "col": 9,
+        "item": "app.a",
+        "hint": null
+      }
+    },
+    {
+      "name": "path_with_spaces_comes_from_the_arrow_line",
+      "text": "[check] rejected type_mismatch: expected `u64`, found `str` (app.a) at my dir/a.blood:3:1\n --> my dir/a.blood:3:1\n  |\n1 |     x",
+      "expect": {
+        "stage": "check",
+        "code": "type_mismatch",
+        "message": "expected `u64`, found `str`",
+        "file": "my dir/a.blood",
+        "line": 3,
+        "col": 1,
+        "item": "app.a",
+        "hint": null
+      }
+    },
+    {
+      "name": "ansi_colours_are_ignored",
+      "text": "\u001b[31m[check] rejected type_mismatch: expected `u64`, found `str` (app.a) at src/a.blood:3:1\u001b[0m\n\u001b[36m --> src/a.blood:3:1\u001b[0m\n  |\n1 |     x",
+      "expect": {
+        "stage": "check",
+        "code": "type_mismatch",
+        "message": "expected `u64`, found `str`",
+        "file": "src/a.blood",
+        "line": 3,
+        "col": 1,
+        "item": "app.a",
+        "hint": null
+      }
+    },
+    {
+      "name": "crlf_line_endings",
+      "text": "[check] rejected type_mismatch: expected `u64`, found `str` (app.a) at src/a.blood:3:1\r\n --> src/a.blood:3:1\r\n  |\r\n1 |     x",
+      "expect": {
+        "stage": "check",
+        "code": "type_mismatch",
+        "message": "expected `u64`, found `str`",
+        "file": "src/a.blood",
+        "line": 3,
+        "col": 1,
+        "item": "app.a",
+        "hint": null
+      }
+    },
+    {
+      "name": "unparsed_unknown_shape",
+      "text": "[check] something entirely new",
+      "expect": {
+        "stage": "check",
+        "code": null,
+        "message": "something entirely new",
+        "file": null,
+        "line": null,
+        "col": null,
+        "item": null,
+        "hint": null,
+        "parsed": false
+      }
+    },
+    {
+      "name": "unparsed_empty",
+      "text": "",
+      "expect": {
+        "stage": null,
+        "code": null,
+        "message": "",
+        "file": null,
+        "line": null,
+        "col": null,
+        "item": null,
+        "hint": null,
+        "parsed": false
+      }
+    },
+    {
+      "name": "unparsed_no_header",
+      "text": "warning: something that is not a diagnostic",
+      "expect": {
+        "stage": null,
+        "code": null,
+        "message": "warning: something that is not a diagnostic",
+        "file": null,
+        "line": null,
+        "col": null,
+        "item": null,
+        "hint": null,
+        "parsed": false
+      }
+    }
+  ]
+}

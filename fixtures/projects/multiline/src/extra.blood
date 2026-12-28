@@ -1,0 +1,33 @@
+namespace multiline.extra
+
+pub fn greeting(name: str) -> u64 {
+    let message = std.text.join(
+        ["hello",
+         name],
+        " "
+    )
+    message
+}
+
+pub fn tally(values: [u64]) -> u64 {
+    let out: u64 = 0
+    for v in values {
+        out += v
+    }
+    out
+}
+
+pub fn long_call(a: u64, b: u64, c: u64, d: u64, e: u64, f: u64) -> u64 {
+    a + b + c + d + e + f
+}
+
+pub fn uses_long() -> u64 {
+    long_call(
+        1,
+        2,
+        3,
+        4,
+        5,
+        "six"
+    )
+}

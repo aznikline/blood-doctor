@@ -1,0 +1,5 @@
+namespace unhandledfail.store
+
+pub fn load(key: str) -> str fails { std.NotFound } {
+    fail .NotFound
+}

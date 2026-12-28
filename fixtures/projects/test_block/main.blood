@@ -1,0 +1,18 @@
+namespace testblock
+
+pub fn total(prices: [u64]) -> u64 {
+    let sum: u64 = 0
+    for p in prices {
+        sum += p
+    }
+    sum
+}
+
+test "the total of an empty basket is zero" {
+    let sum: u64 = "zero"
+    assert total([]) == 0
+}
+
+test "a single price is the total" {
+    assert total([250]) == 250
+}

@@ -1,0 +1,14 @@
+namespace parseerrors
+
+pub fn sum(values: [u64]) -> u64 {
+    let total: u64 = 0
+    for v in values {
+        total += v
+    }
+    total
+}
+
+pub fn main() -> u8 {
+    let t = sum([1, 2, 3])
+    0
+}

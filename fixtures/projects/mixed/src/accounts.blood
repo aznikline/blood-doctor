@@ -1,0 +1,15 @@
+namespace billing.accounts
+
+pub struct Account {
+    pub id: u64,
+    pub balance: u64,
+}
+
+pub fn credit(mut a: Account, cents: u64) -> Account {
+    a.balance += cents
+    a
+}
+
+pub fn label(a: Account) -> u64 {
+    "account ${a.id}"
+}

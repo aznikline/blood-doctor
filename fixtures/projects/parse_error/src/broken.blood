@@ -1,0 +1,8 @@
+namespace parseerrors.broken
+
+pub fn describe(n: u64) -> str {
+    let parts = [
+        "one",
+        "two"
+    0
+}

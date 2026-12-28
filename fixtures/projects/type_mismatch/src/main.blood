@@ -1,0 +1,18 @@
+namespace typemismatch
+
+pub fn total(prices: [u64]) -> u64 {
+    let sum: u64 = 0
+    for p in prices {
+        sum += p
+    }
+    sum
+}
+
+pub fn receipt(prices: [u64]) -> u64 {
+    "total"
+}
+
+pub fn main() -> u8 {
+    let t = total([100, 250])
+    0
+}

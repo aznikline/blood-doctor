@@ -1,0 +1,6 @@
+namespace unsupported
+
+pub fn make_adder() -> u64 {
+    let add = { x => x + 1 }
+    add(1)
+}

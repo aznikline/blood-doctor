@@ -1,0 +1,9 @@
+# What goes into a source distribution, beyond the package itself.
+include LICENSE
+include NOTICE
+include AGENTS.md
+include CONTRIBUTING.md
+include pyproject.toml
+recursive-include scripts *.py
+recursive-include tests *.py *.json
+recursive-include fixtures *.json *.blood *.md .gitkeep

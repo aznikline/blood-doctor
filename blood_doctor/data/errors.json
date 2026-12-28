@@ -1,0 +1,382 @@
+{
+  "source": {
+    "project": "anomalyco/blood",
+    "path": "skills/blood/references/errors.md",
+    "ref": "v0.0.25",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "url": "https://github.com/anomalyco/blood/blob/v0.0.25/skills/blood/references/errors.md",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Anomaly",
+    "vendored": "2026-12-28"
+  },
+  "codes": {
+    "store_error": {
+      "raised_when": "the store refused a read or write",
+      "fix": "retry, and report it if it repeats"
+    },
+    "internal_error": {
+      "raised_when": "a compiler invariant broke: a Blood bug, not your program",
+      "fix": "report it with the definition"
+    },
+    "unsupported_def_kind": {
+      "raised_when": "a definition of the wrong kind here (a `test` used by code, a non-layer in `provide`)",
+      "fix": "use a fn, const, type or layer"
+    },
+    "unsupported_type": {
+      "raised_when": "a type this position or backend does not support",
+      "fix": "use a scalar, struct, enum, slice, buf or `str`"
+    },
+    "unsupported_pattern": {
+      "raised_when": "a pattern this position does not take",
+      "fix": "write a variant, literal, binding or `_`"
+    },
+    "invalid_intrinsic_signature": {
+      "raised_when": "an intrinsic declared with a signature other than its own, or used outside `std`",
+      "fix": "match the documented signature exactly"
+    },
+    "type_mismatch": {
+      "raised_when": "two types in one place disagree",
+      "fix": "make both sides one type, and give a literal a typed slot"
+    },
+    "invalid_operator": {
+      "raised_when": "an operator a type has no such operator for",
+      "fix": "use the method or conversion the message names"
+    },
+    "unknown_field": {
+      "raised_when": "a field or enum variant the type does not declare",
+      "fix": "spell a declared field or variant"
+    },
+    "missing_struct_field": {
+      "raised_when": "a struct or variant literal leaves out a field with no default",
+      "fix": "write the field, or give it a default"
+    },
+    "extra_struct_field": {
+      "raised_when": "a literal writes a field the type does not declare",
+      "fix": "delete the field"
+    },
+    "invalid_index_type": {
+      "raised_when": "an index or slice bound that is signed or not an integer",
+      "fix": "index with `u64` (or `u8`/`u16`/`u32`, which widen losslessly)"
+    },
+    "invalid_place": {
+      "raised_when": "a write or `mut` call on something that is not a place",
+      "fix": "assign to a local, a field or `v[i]`"
+    },
+    "cannot_mutate_immutable_borrow": {
+      "raised_when": "a write through a read borrow",
+      "fix": "take `mut` on the parameter, or copy the value first"
+    },
+    "sealed_field_write": {
+      "raised_when": "a write to a sealed field from outside the type's home",
+      "fix": "add a method in the type's namespace"
+    },
+    "move_from_index": {
+      "raised_when": "moving a value out of an index place",
+      "fix": "copy it, remove/swap it, or use std.mem.take/replace for owned values"
+    },
+    "invalid_inout_argument": {
+      "raised_when": "a `mut` argument that is not a place",
+      "fix": "pass a local, a field or `v[i]`"
+    },
+    "aliased_call_arguments": {
+      "raised_when": "two arguments of one call reach the same `mut` root",
+      "fix": "compute one into a local first"
+    },
+    "aliased_loop_source": {
+      "raised_when": "a loop's source is also written in its body",
+      "fix": "iterate a copy, or index"
+    },
+    "use_after_move": {
+      "raised_when": "a value used after it was moved",
+      "fix": "move it once, or copy before the move"
+    },
+    "region_escape_return": {
+      "raised_when": "a slice or view returned out of the `Arena` block that supplies it",
+      "fix": "return an owned value, or keep the scan inside the block"
+    },
+    "region_escape_assign": {
+      "raised_when": "a slice assigned to a name outside its `Arena` block",
+      "fix": "bind it inside the block"
+    },
+    "region_escape_loop_control": {
+      "raised_when": "a slice carried out of a loop by `break` or `continue`, or a `break` / `continue` inside a closure or inline closure trying to leave an enclosing loop",
+      "fix": "carry an owned value, or move the `break` / `continue` out of the closure"
+    },
+    "worker_violation": {
+      "raised_when": "a thread worker takes or returns something that cannot cross a thread",
+      "fix": "pass scalars or owned values"
+    },
+    "totality_violation": {
+      "raised_when": "a function that may not return does",
+      "fix": "make every path diverge or return"
+    },
+    "contract_violation_static": {
+      "raised_when": "a trivially broken unsigned `requires` literal/widening bound, a disjoint unsigned `where` range, or a `mut`/`move` use inside a contract clause",
+      "fix": "fix the law or the call"
+    },
+    "loop_arity_mismatch": {
+      "raised_when": "`continue(..)` passes a different number of state values than the loop holds",
+      "fix": "pass every state value, in order"
+    },
+    "loop_break_type_mismatch": {
+      "raised_when": "`break` values of different types in one loop",
+      "fix": "make every `break` one type"
+    },
+    "for_break_value_without_else": {
+      "raised_when": "a `for` yields a value on `break` but has no `else`",
+      "fix": "add `else`, or bare `break`"
+    },
+    "loop_fallthrough": {
+      "raised_when": "a `loop` branch that neither `continue`s nor `break`s",
+      "fix": "end every branch in one"
+    },
+    "infinite_loop_without_type": {
+      "raised_when": "a loop that only continues has no exit to give it a type",
+      "fix": "add an exit (`loop { if done { break } .. }`), or `return` from inside it; no annotation types it"
+    },
+    "non_exhaustive_match": {
+      "raised_when": "a `match` with no arm for a case",
+      "fix": "cover it, or add `_`"
+    },
+    "unreachable_match_arm": {
+      "raised_when": "an arm an earlier arm already covers",
+      "fix": "delete it, or reorder"
+    },
+    "invalid_const_expression": {
+      "raised_when": "a `const` initializer that is not a constant expression",
+      "fix": "use literals, consts and const-callable fns"
+    },
+    "argument_arity_mismatch": {
+      "raised_when": "a call with the wrong number of arguments",
+      "fix": "match the signature"
+    },
+    "convention_mismatch": {
+      "raised_when": "a parameter's read/`mut`/`move` convention and the argument's disagree",
+      "fix": "write `mut x`/`move x` at the call, or drop it"
+    },
+    "linear_copy": {
+      "raised_when": "copying a `linear` value",
+      "fix": "move it, and sink it exactly once"
+    },
+    "linear_not_consumed": {
+      "raised_when": "a `linear` value that is never consumed",
+      "fix": "pass it on, or close it"
+    },
+    "service_wiring": {
+      "raised_when": "a `provide` whose capability the function cannot hold, or a call with no provider",
+      "fix": "list it in `needs`, or provide it at a root (`main`, test)"
+    },
+    "layer_service_mismatch": {
+      "raised_when": "a layer provided for a different service",
+      "fix": "provide a layer of that service"
+    },
+    "layer_captures_borrow": {
+      "raised_when": "a `provide` wiring captures a borrow",
+      "fix": "give the layer an owned value"
+    },
+    "missing_provider": {
+      "raised_when": "a layer wired in `provide { ... }` needs a service nothing in scope provides",
+      "fix": "add a layer for that service to the same `provide { ... }`, or declare it in `needs` and provide it one level up"
+    },
+    "ambiguous_provider": {
+      "raised_when": "two providers supply the same service",
+      "fix": "provide one"
+    },
+    "provider_cycle": {
+      "raised_when": "providers that need each other",
+      "fix": "remove the cycle"
+    },
+    "invalid_error_type": {
+      "raised_when": "a `fails` entry that is not an error type",
+      "fix": "name a struct or enum"
+    },
+    "unhandled_failure": {
+      "raised_when": "a failure a `try` or function does not handle or declare",
+      "fix": "catch it, or add it to `fails`"
+    },
+    "undeclared_failure": {
+      "raised_when": "a `fail` of a type the signature does not name",
+      "fix": "add it to `fails`"
+    },
+    "unreachable_catch_arm": {
+      "raised_when": "a catch arm for a failure the body cannot raise",
+      "fix": "delete it, or fix the body"
+    },
+    "untyped_literal": {
+      "raised_when": "a bare literal with no type from its slot, suffix or use",
+      "fix": "annotate the binding, or write `1u64`"
+    },
+    "literal_out_of_range": {
+      "raised_when": "a literal outside its type's range",
+      "fix": "widen the type, or fix the value"
+    },
+    "trait_impl": {
+      "raised_when": "a trait used where no impl exists",
+      "fix": "add `@derive` or an `impl`"
+    },
+    "derive_attr": {
+      "raised_when": "a `@derive` the deriver refuses for this type",
+      "fix": "read the message; remove only `Clone` or `std.Clone` (keep valid `Copy`; explicit `impl std.Clone` is refused), and follow the diagnostic for other cases"
+    },
+    "type_argument": {
+      "raised_when": "a generic call whose type arguments are missing or ambiguous",
+      "fix": "write them at the call, or give the value a typed slot"
+    },
+    "dot_call": {
+      "raised_when": "a `.method()` no companion or trait provides",
+      "fix": "find the method's owner with `blood map --sig`"
+    },
+    "second_class_closure": {
+      "raised_when": "a closure parameter (`T -> R`) stored or returned, or a function whose `needs`, `fails` or `requires` the place can't take",
+      "fix": "declare the parameter as `fn(T) -> R`; for a function, read the message"
+    },
+    "extern_signature": {
+      "raised_when": "an `extern` declaration whose signature the ABI refuses",
+      "fix": "match the C shape"
+    },
+    "refutable_let": {
+      "raised_when": "a `let` pattern that can miss, with no `else`",
+      "fix": "add `else`, or use `match`"
+    },
+    "let_else_falls_through": {
+      "raised_when": "a `let ... else` block that does not diverge",
+      "fix": "end it in `fail`, `break` or `continue`"
+    },
+    "unbound_name": {
+      "raised_when": "a name nothing declares, or a private name outside its home",
+      "fix": "fix the spelling or the full path"
+    },
+    "unclosed_delimiter": {
+      "raised_when": "a `(`, `[` or `{` with no partner",
+      "fix": "close it"
+    },
+    "old_syntax": {
+      "raised_when": "a form Blood replaced (e.g. an `as` cast)",
+      "fix": "write the form the message names; for supported legacy forms, see `blood rewrite` and `blood guide upgrading`"
+    },
+    "unterminated_string": {
+      "raised_when": "a string literal with no closing quote",
+      "fix": "close it"
+    },
+    "duplicate_definition": {
+      "raised_when": "one name declared twice in a scope",
+      "fix": "rename or delete one"
+    },
+    "not_built_yet": {
+      "raised_when": "a construct that parses but is not implemented",
+      "fix": "use the shape the message names"
+    },
+    "live_view": {
+      "raised_when": "a write or move conflicts with a live loan",
+      "fix": "bind `.clone()`, take `mut`, or restructure"
+    },
+    "call_aliases": {
+      "raised_when": "a call's arguments alias one another",
+      "fix": "compute into a local first"
+    },
+    "view_escapes": {
+      "raised_when": "a view stored, returned or passed where it outlives its lender",
+      "fix": "copy it, or return `-> view T`"
+    },
+    "copy_of_handle": {
+      "raised_when": "a copy of a value that holds a reference and is not copyable",
+      "fix": "move it, or `.clone()` the owning value"
+    },
+    "mut_place_empty": {
+      "raised_when": "a `mut` place is empty when needed or on exit",
+      "fix": "refill it before use and on every exit"
+    },
+    "ownership_uncertified": {
+      "raised_when": "a definition whose ownership could not be proven",
+      "fix": "state the copy or move the message names"
+    },
+    "syntax_error": {
+      "raised_when": "the parser could not read the tokens",
+      "fix": "fix the form at the caret"
+    },
+    "not_copyable": {
+      "raised_when": "a copy of a value that does not copy: `.clone()`/`.to_owned()` of a type parameter with no `std.Clone` bound, or `[x; n]` of a type that is not `std.Copy`",
+      "fix": "add a `std.Clone` bound, `.clone()` an owning value, or `@derive(Copy)` the type"
+    },
+    "reserved_copy": {
+      "raised_when": "a user method named `copy`",
+      "fix": "rename it: `copy` and `clone` are the language's"
+    },
+    "moved_read_param": {
+      "raised_when": "moving out of a read parameter",
+      "fix": "write `move` on the parameter, or copy it"
+    },
+    "invalid_repr": {
+      "raised_when": "a `@repr` the type cannot take",
+      "fix": "match the shape `@repr` requires"
+    },
+    "jump_out_of_defer": {
+      "raised_when": "a jump out of a `defer` action, including early return via `Option` or `Result` `?`",
+      "fix": "let the body fall through"
+    },
+    "effect_kind_mismatch": {
+      "raised_when": "a `needs` entry that names something that is not a service",
+      "fix": "name a service or a service bundle (never a layer, value or plain fn)"
+    },
+    "loop_move_capture": {
+      "raised_when": "a closure in a loop captures a value the loop moves",
+      "fix": "copy it, or restructure the capture"
+    },
+    "block_expand": {
+      "raised_when": "a `provide`, `defer` or `scope` block whose expansion was refused",
+      "fix": "read the inner fault"
+    },
+    "missing_runtime": {
+      "raised_when": "the program calls into the runtime and the link found none of it",
+      "fix": "write the definition as a fn, or move it to a .blood file the build loads"
+    },
+    "emit": {
+      "raised_when": "the build could not emit or link the program (a body gap, a duplicate unit, a failed cc)",
+      "fix": "read the item and message: fill the named gap, rename the duplicate, or fix the C it names"
+    },
+    "manifest_refused": {
+      "raised_when": "a `package.blood` in the checkout could not be read or is malformed",
+      "fix": "fix the manifest the item names"
+    },
+    "typed_hole": {
+      "raised_when": "a typed hole (`?N: Type` or `$name`) was reached: the message carries its expected type and in-scope locals",
+      "fix": "write the value the hole stands for, or run `blood check FILE`"
+    },
+    "invalid_copy": {
+      "raised_when": "a `@derive(Copy)` type declares a field that can never copy (e.g. `str`, `buf<T>` or `Vec<T>`)",
+      "fix": "drop `Copy` from the derive, or change the field"
+    },
+    "orphan_impl": {
+      "raised_when": "an `impl` defines neither the trait nor an uncovered local head type in this package",
+      "fix": "move the `impl` into the trait's or type's package, or wrap the foreign type in a local struct"
+    },
+    "overlapping_impl": {
+      "raised_when": "two `impl` blocks of the same trait have unifiable `Self` types",
+      "fix": "remove or narrow one `impl` so their `Self` types are disjoint"
+    },
+    "invalid_pattern_guard": {
+      "raised_when": "a `match` guard assigns, mutates, moves, defers, fails or calls a function with `needs`",
+      "fix": "keep the guard pure and read-only; move the effect into the arm body"
+    },
+    "test_engine_unavailable": {
+      "raised_when": "the selected engine cannot run this test",
+      "fix": "drop `--engine` to let the runner choose, or use `--engine vm` for tape and fiber tests"
+    },
+    "blanket_impl": {
+      "raised_when": "a blanket `impl<T> Trait for T` (bounded or not) is declared; it would overlap every other impl of the trait",
+      "fix": "write a helper `fn Trait.helper<T: Bound>(x: T)` or a default trait method; `impl<T> Trait for Vec<T>` keeps a head and is fine"
+    },
+    "privacy_violation": {
+      "raised_when": "code outside a type's package, namespace or realm constructs, matches or calls a `priv` or `linear` sealed member",
+      "fix": "use a `pub` constructor or helper in the type's own home namespace"
+    },
+    "sealed_field_read": {
+      "raised_when": "a private field read without the declaring package's authority or the std/compiler bridge",
+      "fix": "read it through a `pub` method in the type's namespace"
+    },
+    "dbg_in_external": {
+      "raised_when": "an external dependency calls `dbg` or `std.dbg`",
+      "fix": "remove the debug call, or accept `needs { std.Log }` and log through `std.Log`"
+    }
+  }
+}

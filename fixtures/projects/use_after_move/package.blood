@@ -1,0 +1,5 @@
+Package {
+    name: "useaftermove"
+    version: "0.1.0"
+    entry: "useaftermove.main"
+}

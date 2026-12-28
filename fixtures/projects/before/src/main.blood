@@ -1,0 +1,21 @@
+namespace ledger
+
+pub fn load(id: u64) -> str fails { std.NotFound } {
+    fail std.NotFound {}
+}
+
+pub fn describe(id: u64) -> str {
+    let row = load(id)
+    let width: u64 = row
+    row
+}
+
+pub fn announce(message: str) {
+    std.sys.Stdio.write_out(message)?
+}
+
+pub fn main() -> u8 {
+    let text = describe(1)
+    announce(text)
+    0
+}

@@ -1,0 +1,5 @@
+Package {
+    name: "multiline"
+    version: "0.1.0"
+    entry: "multiline.main"
+}

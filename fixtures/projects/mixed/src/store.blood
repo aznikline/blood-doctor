@@ -1,0 +1,5 @@
+namespace billing.store
+
+pub fn find(id: u64) -> str fails { std.NotFound } {
+    fail std.NotFound {}
+}

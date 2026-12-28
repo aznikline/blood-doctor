@@ -1,0 +1,4 @@
+Package {
+    name: "spacedir"
+    version: "0.1.0"
+}

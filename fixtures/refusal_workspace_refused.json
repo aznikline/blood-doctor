@@ -1,0 +1,1 @@
+{"route":"query-v2","ok":false,"error":"workspace_refused","message":"<project>/package.blood: 4:1: expected an unescaped identifier (1 to 128 bytes)"}

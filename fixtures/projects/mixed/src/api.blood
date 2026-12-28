@@ -1,0 +1,14 @@
+namespace billing.api
+
+pub fn describe(id: u64) -> str {
+    let record = billing.store.find(id)
+    record
+}
+
+pub fn announce(message: str) {
+    std.sys.Stdio.write_out(message)?
+}
+
+pub fn main() -> u8 {
+    0
+}

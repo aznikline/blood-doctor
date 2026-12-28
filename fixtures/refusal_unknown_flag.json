@@ -1,0 +1,1 @@
+{"ok":false,"error":"unknown_flag","message":"unknown flag '--no-such-flag'","verb":"check","flag":"--no-such-flag"}

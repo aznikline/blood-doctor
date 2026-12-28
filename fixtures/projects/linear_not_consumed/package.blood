@@ -1,0 +1,5 @@
+Package {
+    name: "linearconsumed"
+    version: "0.1.0"
+    entry: "linearconsumed.main"
+}

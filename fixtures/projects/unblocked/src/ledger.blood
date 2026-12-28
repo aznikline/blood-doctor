@@ -1,0 +1,18 @@
+namespace ledger.ledger
+
+pub struct Entry {
+    pub id: u64,
+    pub cents: u64,
+}
+
+pub fn sum(entries: [Entry]) -> u64 {
+    let total: u64 = 0
+    for e in entries {
+        total += e.cents
+    }
+    total
+}
+
+pub fn label(e: Entry) -> u64 {
+    e.id
+}

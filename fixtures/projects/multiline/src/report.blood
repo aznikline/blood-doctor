@@ -1,0 +1,22 @@
+namespace multiline.report
+
+pub fn ratio(part: u64, whole: u64) -> u64 {
+    part * 100 / whole
+}
+
+pub fn summary(lines: [str]) -> u64 {
+    let joined = std.text.join(
+        lines,
+        "\n"
+    )
+    let n = ratio(
+        lines.len(),
+        100
+    )
+    n
+}
+
+pub fn main() -> u8 {
+    let s = summary(["a", "b"])
+    0
+}
