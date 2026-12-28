@@ -119,6 +119,30 @@ running the capture script is the most useful report there is.
   version.
 - Keep `AGENTS.md` at ten lines or fewer. It is copied into projects for coding agents to read.
 
+## Publishing a release
+
+A release is uploaded to PyPI by the `release.yml` workflow when a version tag is pushed. The
+workflow authenticates by [trusted publishing](https://docs.pypi.org/trusted-publishers/): PyPI
+checks that the upload comes from this repository and this workflow, so there is no PyPI token
+to keep or leak. For this to work, PyPI needs a publisher registered for the project
+`blood-doctor` that names this repository, the workflow file `release.yml` and the environment
+`pypi`. That is done once, by the project's owner on pypi.org.
+
+For each release:
+
+1. Set the new version in `pyproject.toml` and merge any other changes.
+2. Tag the commit and push the tag:
+
+   ```sh
+   git tag -a v0.2.0 -m "Release 0.2.0"
+   git push origin v0.2.0
+   ```
+
+The workflow refuses a tag that differs from the version in `pyproject.toml`, runs the tests,
+builds a source distribution and a wheel, checks their metadata, and uploads those two files.
+The `pypi` environment can be given a required reviewer on GitHub, so that publishing waits
+for a person's approval.
+
 ## Licence
 
 By contributing you agree that your contributions are licensed under the project's MIT licence,
